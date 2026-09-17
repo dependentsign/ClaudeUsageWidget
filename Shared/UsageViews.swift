@@ -125,8 +125,10 @@ struct UsageDashboardView: View {
             } else if small || large || isSolo {
                 stacked
             } else {
+                // Medium with both providers: two columns, each still showing its reset
+                // countdowns — the widget is wide enough and this is the long-standing layout.
                 HStack(alignment: .top, spacing: 14) {
-                    dividedProviders(compact: true, showReset: false)
+                    dividedProviders(compact: true, showReset: true)
                 }
             }
             if large {
